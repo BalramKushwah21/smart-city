@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "../components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,14 +13,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+    icons: {
+    icon: "/icons/favicon.ico",
+  },
+    
+
   title: "Smart City",
   description:
     "this project is a smart city project that aims to create a sustainable and livable city for the future. It will use technology to improve the quality of life for its residents and reduce its environmental impact.",
 
-    icons: {
-    icon: "/image.ico",
-  },
-    
 };
 
 export default function RootLayout({ children }) {
@@ -27,6 +29,8 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         
+        <Navbar />
+
         {children}
 
       </body>
